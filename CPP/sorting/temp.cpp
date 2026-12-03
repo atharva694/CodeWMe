@@ -2,6 +2,7 @@
 using namespace std;
 
 void merge(int arr[], int left, int mid, int right){
+
     int n1=mid-left+1;
     int n2=right-mid;
 
@@ -9,7 +10,7 @@ void merge(int arr[], int left, int mid, int right){
     int* R=new int[n2];
 
     for(int i=0; i<n1; i++){
-        L[i]=arr[left+i];
+        L[i]=arr[left + i];
     }
     for(int j=0; j<n2; j++){
         R[j]=arr[mid+1+j];
@@ -20,7 +21,7 @@ void merge(int arr[], int left, int mid, int right){
     int k=left;
 
     while(i<n1 && j<n2){
-        if(L[i]<R[j]){
+        if(L[i]<=R[j]){
             arr[k]=L[i];
             i++;
         }else{
@@ -30,12 +31,12 @@ void merge(int arr[], int left, int mid, int right){
         k++;
     }
 
-    if(i<n1){
+    while(i<n1){
         arr[k]=L[i];
         i++;
         k++;
     }
-    if(j<n2){
+    while(j<n2){
         arr[k]=R[j];
         j++;
         k++;
@@ -43,7 +44,6 @@ void merge(int arr[], int left, int mid, int right){
 
     delete[] L;
     delete[] R;
-
 }
 
 void mergeSort(int arr[], int left, int right){
@@ -60,9 +60,8 @@ void mergeSort(int arr[], int left, int right){
 }
 
 int main(){
-    int arr[5]={52,234,44,33,14};
-    int size;
-    size=sizeof(arr)/sizeof(arr[0]);
+    int arr[5]={7, 12, 3, 6, 9};
+    int size=sizeof(arr)/sizeof(arr[0]);
     int left=0, right=size-1;
 
     mergeSort(arr, left, right);
@@ -70,4 +69,6 @@ int main(){
     for(int i=0; i<size; i++){
         cout<<arr[i]<<" ";
     }
+
+    return 0;
 }
